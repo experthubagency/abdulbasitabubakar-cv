@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Instagram, Linkedin } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { UPWORK_URL } from "@/data/links";
 
@@ -20,6 +20,7 @@ const profiles = [
   { label: "Fiverr", href: "https://fiverr.com/sohmad_expert" },
   { label: "Upwork", href: UPWORK_URL },
   { label: "Instagram", href: "https://instagram.com/mystiqueabdulbasit", icon: Instagram },
+  { label: "X · @brandcorex", href: "https://x.com/brandcorex" },
 ];
 
 export default function ContactPage() {
@@ -45,6 +46,9 @@ export default function ContactPage() {
             <div className="contact-direct">
               <span className="eyebrow">Prefer email?</span>
               <a href="mailto:contact@abdulbasitabubakar.cv">contact@abdulbasitabubakar.cv <ArrowUpRight size={14} /></a>
+              <a className="whatsapp-direct" href="https://wa.me/2347026222049" rel="noopener noreferrer" target="_blank">
+                <MessageCircle size={15} /> WhatsApp <ArrowUpRight size={14} />
+              </a>
             </div>
             <div className="contact-profiles">
               <span className="eyebrow">Find me on</span>

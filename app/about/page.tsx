@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowDownRight } from "lucide-react";
+import { PortraitImage } from "@/components/hero-portrait";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { Toolstack } from "@/components/toolstack";
+
+const hasPortrait = existsSync(join(process.cwd(), "public", "portrait.jpg"));
 
 export const metadata: Metadata = {
   title: "About",
@@ -33,11 +38,18 @@ export default function AboutPage() {
             <span className="eyebrow">A note in my own words</span>
             <p className="display">Why this work<br />matters to me.</p>
           </aside>
+          <figure className="about-portrait">
+            <div className="about-portrait-frame">
+              <PortraitImage hasPortrait={hasPortrait} sizes="(max-width: 700px) 85vw, 28vw" />
+            </div>
+            <figcaption>Abubakar Abdulbasit · Civil Engineering Graduate &amp; Digital Strategist</figcaption>
+          </figure>
           <div className="biography">
-            <p>I am Abubakar Abdulbasit — a Civil Engineering graduate, digital brand designer, and executive resume strategist driven by a simple conviction: real capability should never be overlooked because of poor presentation.</p>
-            <p>My path into digital design began out of necessity. Turning to freelancing on Fiverr to build financial independence, I quickly became obsessed with the craft of problem-solving — taking an abstract business idea, applying engineering structure, and shaping it into a high-converting digital storefront that earns trust and drives revenue.</p>
-            <p>Along the way, I discovered a second, deeply personal calling. Earlier in my career, I was rejected from an opportunity I genuinely wanted — not because I lacked the work ethic or skill, but because I relied on a generic, AI-generated resume that failed to communicate my real value. Watching capable professionals face silence when they are betting everything on hope is a helplessness I never want anyone else to experience.</p>
-            <p>That moment pushed me to master the architecture of executive resume strategy and LinkedIn positioning. Today, I combine technical execution in HTML, CSS, JavaScript, Next.js, JSON, Framer, and Shopify with conversion rate optimization (CRO) and sharp career storytelling — helping founders launch authoritative brands and helping professionals across engineering, healthcare, cybersecurity, and leadership step into rooms they belong in.</p>
+            <p>My name is Abubakar Abdulbasit. I am a Civil Engineering graduate, digital brand designer, and executive resume strategist driven by a simple conviction: real capability should never be overlooked because of poor presentation.</p>
+            <p>My path into digital design started out of necessity. When I turned to freelancing on Fiverr to build financial independence, I expected a way to earn a living. What I found instead was an obsession with problem solving. I fell in love with taking an abstract business idea, applying the structural discipline I learned in engineering, and shaping it into a clear, high converting digital storefront that earns trust and drives revenue.</p>
+            <p>Along the way, I discovered a second calling that became deeply personal. Earlier in my career, I was rejected from an opportunity I genuinely wanted. It was not because I lacked the work ethic or the skill, but because I relied on a generic, AI generated resume that failed to communicate my real value. Watching capable professionals face silence when they are betting everything on hope is a helplessness I never want anyone else to experience, not even a stranger.</p>
+            <p>That moment pushed me to master the architecture of executive resume strategy and LinkedIn positioning. Today, I combine technical execution across HTML, CSS, JavaScript, Next.js, JSON, Framer, and Shopify with conversion strategy and sharp career storytelling. Over the years, I have helped founders launch authoritative brand websites and guided professionals across healthcare, cybersecurity, engineering, and corporate leadership into rooms they once thought were out of reach.</p>
+            <p>Whether I am building a flagship e-commerce store or structuring an executive career dossier from scratch, my goal remains the same: to create work with lasting structure, clarity, and measurable impact.</p>
           </div>
         </div>
       </section>

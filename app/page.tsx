@@ -14,6 +14,7 @@ const socialLinks = [
   { label: "Fiverr", href: "https://fiverr.com/sohmad_expert" },
   { label: "Upwork", href: UPWORK_URL },
   { label: "Instagram", href: "https://instagram.com/mystiqueabdulbasit" },
+  { label: "X · @brandcorex", href: "https://x.com/brandcorex" },
 ];
 
 export default function HomePage() {
@@ -27,7 +28,7 @@ export default function HomePage() {
               Engineering High-Converting Digital Storefronts and Executive Career Dossiers That Command Attention.
             </h1>
             <p className="hero-intro">
-              I bring engineering structure to digital experiences and career stories—so the work, the people, and the potential behind them are unmistakable.
+              My name is Abubakar Abdulbasit. I am a Civil Engineering graduate, digital brand designer, and executive resume strategist driven by a simple conviction: real capability should never be overlooked because of poor presentation.
             </p>
             <div className="hero-actions">
               <Link className="button-primary" href="/work">

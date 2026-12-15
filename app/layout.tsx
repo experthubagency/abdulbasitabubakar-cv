@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ const personSchema = {
     "https://linkedin.com/in/abdulbasit-abubakar-32a1a33b7",
     "https://fiverr.com/sohmad_expert",
     "https://instagram.com/mystiqueabdulbasit",
+    "https://x.com/brandcorex",
   ],
   knowsAbout: [
     "E-commerce design",
@@ -96,6 +98,7 @@ export default function RootLayout({
         <Navigation />
         <main id="main-content">{children}</main>
         <Footer />
+        <FloatingWhatsApp />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
