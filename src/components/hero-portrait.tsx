@@ -5,8 +5,38 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-export function HeroPortrait({ hasPortrait }: { hasPortrait: boolean }) {
+export function PortraitImage({
+  hasPortrait,
+  sizes = "(max-width: 700px) 80vw, 40vw",
+}: {
+  hasPortrait: boolean;
+  sizes?: string;
+}) {
   const [imageMissing, setImageMissing] = useState(!hasPortrait);
+
+  if (!hasPortrait || imageMissing) {
+    return (
+      <div className="portrait-fallback" aria-label="Portrait image coming soon" role="img">
+        <span className="fallback-initials">AA</span>
+        <span className="fallback-caption">Portrait<br />coming soon</span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src="/portrait.jpg"
+      alt="Portrait of Abubakar Abdulbasit"
+      fill
+      priority
+      sizes={sizes}
+      className="portrait-image"
+      onError={() => setImageMissing(true)}
+    />
+  );
+}
+
+export function HeroPortrait({ hasPortrait }: { hasPortrait: boolean }) {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const springConfig = { stiffness: 120, damping: 20, mass: 0.7 };
@@ -31,22 +61,7 @@ export function HeroPortrait({ hasPortrait }: { hasPortrait: boolean }) {
         style={{ rotateX, rotateY, transformPerspective: 1000 }}
       >
         <div className="portrait-inner">
-          {!hasPortrait || imageMissing ? (
-            <div className="portrait-fallback" aria-label="Portrait image coming soon" role="img">
-              <span className="fallback-initials">AA</span>
-              <span className="fallback-caption">Portrait<br />coming soon</span>
-            </div>
-          ) : (
-            <Image
-              src="/portrait.jpg"
-              alt="Portrait of Abdulbasit Abubakar"
-              fill
-              priority
-              sizes="(max-width: 700px) 80vw, 40vw"
-              className="portrait-image"
-              onError={() => setImageMissing(true)}
-            />
-          )}
+          <PortraitImage hasPortrait={hasPortrait} />
           <div className="portrait-shade" />
           <div className="portrait-caption">
             <span>Abdulbasit Abubakar</span>

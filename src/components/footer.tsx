@@ -16,6 +16,14 @@ export function Footer() {
       <div className="shell footer-bottom">
         <Link href="/" className="footer-wordmark">Abdulbasit Abubakar</Link>
         <span>Independent practice · Working worldwide</span>
+        <a
+          className="footer-x-link"
+          href="https://x.com/brandcorex"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          X · @brandcorex <ArrowUpRight size={12} />
+        </a>
         <div className="footer-legal">
           <Link href="/privacy-policy">Privacy</Link>
           <span>© {new Date().getFullYear()} Abdulbasit Abubakar</span>
