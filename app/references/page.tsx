@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { ReferenceFilters } from "@/components/reference-filters";
+import { ReviewWall } from "@/components/review-section";
 
 export const metadata: Metadata = {
-  title: "Client References & Outcomes",
-  description: "Explore public project outcomes and anonymized client case notes across web design, e-commerce, and executive career strategy.",
+  title: "Client Reviews",
+  description:
+    "Read client reviews across web design, e-commerce CRO, and executive CV and LinkedIn services.",
   alternates: { canonical: "/references" },
   openGraph: {
     type: "website",
     url: "https://abdulbasitabubakar.cv/references",
-    title: "Client References & Outcomes — Abdulbasit Abubakar",
-    description: "Public project outcomes and confidential career case notes.",
+    title: "Client Reviews — Abdulbasit Abubakar",
+    description:
+      "Client experiences across web design, e-commerce, and executive career services.",
   },
 };
 
@@ -20,27 +20,19 @@ export default function ReferencesPage() {
     <>
       <section className="work-hero references-hero">
         <div className="shell">
-          <span className="eyebrow">Evidence, not exaggeration</span>
-          <h1 className="display">The work, in<br /><em>its own context.</em></h1>
-          <p>Public projects and carefully anonymized career case notes. Direct client references are shared privately, with permission.</p>
+          <span className="eyebrow">Client endorsements</span>
+          <h1 className="display">
+            Good work leaves<br />
+            <em>a lasting impression.</em>
+          </h1>
+          <p>
+            A space for clients to share what working together made possible.
+          </p>
         </div>
       </section>
       <section className="reference-listing">
         <div className="shell">
-          <div className="reference-privacy-note">
-            <span className="eyebrow">Client words are private by default</span>
-            <p>Testimonials are shared only with the client’s explicit permission. Request a direct reference to hear about a relevant engagement in confidence.</p>
-          </div>
-          <ReferenceFilters />
-          <div className="reference-request">
-            <div>
-              <span className="eyebrow">A conversation with context</span>
-              <p>Request a direct reference for a relevant engagement.</p>
-            </div>
-            <Link className="button-quiet" href="/contact?package=reference-request">
-              Request Direct Reference <ArrowUpRight size={14} />
-            </Link>
-          </div>
+          <ReviewWall />
         </div>
       </section>
     </>

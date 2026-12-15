@@ -45,7 +45,7 @@ export default function ContactPage() {
           <aside className="contact-aside">
             <div className="contact-direct">
               <span className="eyebrow">Prefer email?</span>
-              <a href="mailto:contact@abdulbasitabubakar.cv">contact@abdulbasitabubakar.cv <ArrowUpRight size={14} /></a>
+              <a className="allow-select" href="mailto:contact@abdulbasitabubakar.cv">contact@abdulbasitabubakar.cv <ArrowUpRight size={14} /></a>
               <a className="whatsapp-direct" href="https://wa.me/2347026222049" rel="noopener noreferrer" target="_blank">
                 <MessageCircle size={15} /> WhatsApp <ArrowUpRight size={14} />
               </a>

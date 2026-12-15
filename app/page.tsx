@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, FileText } from
 import { HeroPortrait } from "@/components/hero-portrait";
 import { Metrics } from "@/components/metrics";
 import { ProjectGrid } from "@/components/project-grid";
+import { ReviewPreview } from "@/components/review-section";
 import { UPWORK_URL } from "@/data/links";
 
 const hasPortrait = existsSync(join(process.cwd(), "public", "portrait.jpg"));
@@ -100,6 +101,21 @@ export default function HomePage() {
             <Link className="text-link" href="/work">All selected work <ArrowUpRight size={14} /></Link>
           </div>
           <ProjectGrid featured />
+        </div>
+      </section>
+
+      <section className="section-space endorsements-section">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">Client endorsements</span>
+              <h2 className="display">Good work, in good company.</h2>
+            </div>
+            <p className="muted">
+              A few notes from people who trusted me with their next step.
+            </p>
+          </div>
+          <ReviewPreview />
         </div>
       </section>
 
