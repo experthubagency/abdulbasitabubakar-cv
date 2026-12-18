@@ -7,6 +7,7 @@ export type Project = {
   description: string;
   href?: string;
   result: string;
+  projectType?: "Concept study" | "Live project" | "Digital product" | "Confidential case";
 };
 
 /**
